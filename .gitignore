@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+server/.tts-cache/
+tsconfig.tsbuildinfo
+.DS_Store
+*.tar.gz

@@ -1,0 +1,135 @@
+@layer ui-sdk;
+@import "tailwindcss";
+
+:root {
+  --bg-kiosk: #161311;
+  --bg-surface: #1e1a17;
+  --bg-bar: rgba(28, 24, 21, 0.88);
+  --border-subtle: rgba(246, 240, 230, 0.1);
+  --border-active: rgba(229, 164, 56, 0.45);
+  --text-primary: #f6f0e6;
+  --text-secondary: rgba(246, 240, 230, 0.62);
+  --text-muted: rgba(246, 240, 230, 0.34);
+  --accent-amber: #e5a438;
+  --accent-green: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-kiosk);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* High-contrast accessible focus ring */
+:where(button, a, input, [role="radio"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 3px;
+}
+
+/* Seamless edge blend for studio burger photos into dark kiosk background */
+.burger-photo-blend {
+  mask-image: radial-gradient(circle at 50% 50%, #000 38%, rgba(0, 0, 0, 0.85) 50%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 38%, rgba(0, 0, 0, 0.85) 50%, transparent 72%);
+}
+
+/* Smooth entry animation using @starting-style */
+.burger-card {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@starting-style {
+  .burger-card {
+    opacity: 0;
+    translate: 0 18px;
+    scale: 0.94;
+  }
+}
+
+/* Left-fade transcript mask matching Kunal's voice bar */
+.transcript-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 100%);
+}
+
+/* Blinking live transcript caret */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
+}
+
+.live-caret {
+  animation: caret-blink 1.05s infinite;
+}
+
+/* Native dialog styling */
+dialog.kiosk-dialog {
+  background: #1c1815;
+  color: var(--text-primary);
+  border: 1px solid rgba(246, 240, 230, 0.14);
+  border-radius: 20px;
+  padding: 0;
+  max-width: 520px;
+  width: calc(100% - 2rem);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  margin: auto;
+}
+
+dialog.kiosk-dialog::backdrop {
+  background: rgba(10, 8, 7, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+/* Visually hidden utility for screen-reader live region */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-card {
+    translate: none;
+    scale: 1;
+    transition-duration: 0.1s;
+  }
+
+  @starting-style {
+    .burger-card {
+      translate: none;
+      scale: 1;
+    }
+  }
+
+  .live-caret {
+    animation: none;
+  }
+}
