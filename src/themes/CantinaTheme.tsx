@@ -23,7 +23,7 @@ const INGREDIENT_ICONS: Array<[string[], string, string?]> = [
   [['pork', 'carnitas'], '🥩', 'Pork'],
   [['wheat', 'flour'], '🌾', 'Gluten'],
   [['cheese', 'cotija'], '🧀', 'Dairy'],
-  [['milk', 'cream', 'crema', 'cajeta', 'butter'], '🥛', 'Dairy'],
+  [['milk', 'cream', 'crema', 'cajeta', 'butter', 'ghee', 'yogurt'], '🥛', 'Dairy'],
   [['egg'], '🥚', 'Egg'],
   [['avocado'], '🥑'],
   [['jalapeño', 'chile', 'tajín'], '🌶️'],
@@ -518,8 +518,17 @@ export function CantinaTheme({ menu }: { menu: MenuFile }) {
               </div>
             )}
 
-            {(inspected.tags ?? []).length > 0 && (
+            {(inspected.tags ?? []).length + (inspected.allergens ?? []).length > 0 && (
               <div className="mt-4 flex flex-wrap gap-1.5">
+                {(inspected.allergens ?? []).map((allergen) => (
+                  <span
+                    key={allergen}
+                    data-allergen={allergen}
+                    className="rounded-full border border-red-400/35 bg-red-500/15 px-2.5 py-0.5 text-[10.5px] font-medium text-red-200"
+                  >
+                    ⚠ Contains {tagLabel(menu.allergens, allergen)}
+                  </span>
+                ))}
                 {(inspected.tags ?? []).map((tag) => (
                   <span
                     key={tag}

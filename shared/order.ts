@@ -290,8 +290,14 @@ export function applyIntent(menu: MenuFile, previous: TableState, intent: Intent
       const line = newLine(menu, request, guestId, quantity);
       const item = itemById(menu, line.itemId);
       const guest = state.guests.find((g) => g.id === guestId);
-      if (guest && exclusionReasons(menu, item, guest.rules, guest.avoid).length > 0) {
-        said.push(`${item.name} isn't ${guest.rules.map((r) => tagLabel(menu.dietaryRules, r)).join(' or ')}, so I left it off for ${guest.label}.`);
+      const reasons = exclusionReasons(
+        menu,
+        item,
+        [...new Set([...state.rules, ...(guest?.rules ?? [])])],
+        [...new Set([...state.avoid, ...(guest?.avoid ?? [])])],
+      );
+      if (reasons.length > 0) {
+        said.push(`I left ${item.name} off${guest ? ` for ${guest.label}` : ''}: ${reasons.join(', ').toLowerCase()}.`);
         continue;
       }
       const same = state.order.find((existing) => sameConfig(existing, line));

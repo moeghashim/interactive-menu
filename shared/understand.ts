@@ -183,7 +183,7 @@ function offers(item: MenuItem, mention: Mention): boolean {
   return false;
 }
 
-function guestTarget(state: TableState, phrase: string): string[] | null {
+function guestTarget(menu: MenuFile, state: TableState, phrase: string): string[] | null {
   if (state.guests.length === 0) {
     return has(phrase, ['to share', 'for the table', 'shared']) ? [SHARED_TABLE] : null;
   }
@@ -203,6 +203,11 @@ function guestTarget(state: TableState, phrase: string): string[] | null {
   if (/for (?:the )?(?:adult|one|person|guest) who/.test(phrase)) {
     const restricted = state.guests.find((g) => g.rules.length > 0 || g.avoid.length > 0);
     if (restricted) return [restricted.id];
+  }
+  for (const rule of menu.dietaryRules ?? []) {
+    const named = [rule.label, ...(rule.aliases ?? [])].map((word) => `for the ${word}`);
+    const guest = state.guests.find((g) => g.rules.includes(rule.id));
+    if (guest && has(phrase, named)) return [guest.id];
   }
   if (has(phrase, ['for me', 'for myself'])) return [state.guests[0].id];
   return null;
@@ -282,8 +287,8 @@ export function understandLocally(menu: MenuFile, state: TableState, speech: str
   const named: (string[] | null)[] = [];
   let gapIsLead = true;
   items.forEach((mention, i) => {
-    const lead = gapIsLead ? guestTarget(state, i === 0 ? text.slice(0, mention.start) : gaps[i - 1]) : null;
-    const trail = lead ? null : guestTarget(state, gaps[i]);
+    const lead = gapIsLead ? guestTarget(menu, state, i === 0 ? text.slice(0, mention.start) : gaps[i - 1]) : null;
+    const trail = lead ? null : guestTarget(menu, state, gaps[i]);
     named.push(lead ?? trail);
     gapIsLead = !trail;
   });

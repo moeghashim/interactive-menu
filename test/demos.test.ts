@@ -52,6 +52,20 @@ test('cantina: a guest named after a dish gets that dish', () => {
   );
 });
 
+test('cantina: voice leaves off dishes with an allergen the table asked to avoid', () => {
+  const menu = menus.find((m) => m.restaurant.slug === 'jevtore-cantina');
+  assert.ok(menu);
+  let state = emptyTable();
+  for (const text of ['No dairy please', 'Elote and guacamole']) {
+    state = applyIntent(menu, state, understandLocally(menu, state, text)).state;
+  }
+  assert.deepEqual(state.avoid, ['dairy']);
+  assert.deepEqual(
+    state.order.map((l) => l.itemId),
+    ['guacamole'],
+  );
+});
+
 test('cantina: the guest who skips pork gets no dish with pork', () => {
   const menu = menus.find((m) => m.restaurant.slug === 'jevtore-cantina');
   assert.ok(menu);
