@@ -1,5 +1,5 @@
 import type { MenuFile } from '../shared/menuFile';
-import { applyIntent, type TableState } from '../shared/order';
+import { applyIntent, type Intent, type TableState } from '../shared/order';
 import { understandLocally } from '../shared/understand';
 import { understandWithJev, type JevTrace } from './menuJev';
 
@@ -22,6 +22,16 @@ export interface DecideResponse {
 
 const jevCostPerCallUsd = 0.00012;
 
+function withLocalCounts(jev: Intent, local: Intent): Intent {
+  const add = jev.add.map((request) => {
+    const heard = local.add.find((l) => l.itemId === request.itemId);
+    if (heard) return { ...request, quantity: heard.quantity, guestIds: request.guestIds.length ? request.guestIds : heard.guestIds };
+    return jev.add.length > 1 ? { ...request, quantity: 1, guestIds: request.guestIds.slice(0, 1) } : request;
+  });
+  for (const heard of local.add) if (!add.some((r) => r.itemId === heard.itemId)) add.push(heard);
+  return { ...jev, add, remove: [...new Set([...jev.remove, ...local.remove])] };
+}
+
 /** Works out what the guest's latest words change, with Jev when there's a key and the menu's own words otherwise */
 export async function decide(menu: MenuFile, request: DecideRequest, typesafeKey: string | undefined): Promise<DecideResponse> {
   const started = performance.now();
@@ -29,7 +39,8 @@ export async function decide(menu: MenuFile, request: DecideRequest, typesafeKey
   if (typesafeKey) {
     try {
       const { intent, trace } = await understandWithJev(menu, request.state, speech, typesafeKey);
-      const applied = applyIntent(menu, request.state, intent);
+      const local = understandLocally(menu, request.state, speech);
+      const applied = applyIntent(menu, request.state, withLocalCounts(intent, local));
       return {
         ...applied,
         latencyMs: Math.round(performance.now() - started),

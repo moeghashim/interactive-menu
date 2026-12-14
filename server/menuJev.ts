@@ -132,7 +132,8 @@ export async function understandWithJev(
     items: [],
     changes: [],
   };
-  if ((answers.is_actionable.noul ?? 0) < sure || trace.action === 'none') return { intent, trace };
+  const confident = (answers.is_actionable.noul ?? 0) >= sure || (answers.action.confidence ?? 0) >= sure;
+  if (!confident || trace.action === 'none') return { intent, trace };
 
   const picked = (key: string, skip: string) => {
     const answer = answers[key];

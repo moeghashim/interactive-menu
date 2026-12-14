@@ -169,8 +169,8 @@ function cueNear(text: string, mention: Mention, cues: string[], afterCues: stri
 }
 
 function quantityBefore(text: string, mention: Mention): number {
-  const words = text.slice(Math.max(0, mention.start - 14), mention.start).trim().split(' ');
-  for (const word of words.slice(-2).reverse()) {
+  const words = text.slice(Math.max(0, mention.start - 24), mention.start).trim().split(' ');
+  for (const word of words.filter((w) => !['of', 'the'].includes(w)).slice(-2).reverse()) {
     if (/^\d+$/.test(word)) return Math.min(20, Number(word));
     if (word in numberWords) return numberWords[word];
   }
