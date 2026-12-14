@@ -6,3 +6,6 @@ server/.tts-cache/
 tsconfig.tsbuildinfo
 .DS_Store
 *.tar.gz
+.pages-dev
+.dev.vars
+.wrangler

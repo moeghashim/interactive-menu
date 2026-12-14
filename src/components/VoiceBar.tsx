@@ -1,41 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { Keyboard } from 'lucide-react';
-import { MULTILINGUAL_DEMOS, type DemoLanguage } from '../../shared/menu';
-import type { GeminiLiveModel, RealtimeConnectionState } from '../hooks/useVoiceOrdering';
+import type { MenuVoice } from '../hooks/useMenuVoice';
 
 interface VoiceBarProps {
-  committedText: string;
-  interimText: string;
-  isListening: boolean;
-  connectionState: RealtimeConnectionState;
-  isSimulating: boolean;
-  isEvaluating: boolean;
-  latencyMs: number | null;
-  micLevel: number;
-  sttModel: GeminiLiveModel;
-  voiceError: string | null;
-  activeDemoLang: DemoLanguage;
-  activeGloss: string | null;
-  onToggleListening: () => void;
-  onManualSubmit: (text: string) => void;
+  voice: MenuVoice;
+  /** Theme accent and bar colours, such as #e5a438 */
+  accent: string;
+  surface: string;
+  placeholder: string;
 }
 
-export function VoiceBar({
-  committedText,
-  interimText,
-  isListening,
-  connectionState,
-  isSimulating,
-  isEvaluating,
-  latencyMs,
-  micLevel,
-  sttModel: _sttModel,
-  voiceError,
-  activeDemoLang,
-  activeGloss,
-  onToggleListening,
-  onManualSubmit,
-}: VoiceBarProps) {
+export function VoiceBar({ voice, accent, surface, placeholder }: VoiceBarProps) {
+  const {
+    committedText,
+    interimText,
+    isListening,
+    connectionState,
+    isSimulating,
+    isEvaluating,
+    latencyMs,
+    micLevel,
+    voiceError,
+    activeGloss,
+    toggleListening: onToggleListening,
+    submitManualPhrase: onManualSubmit,
+  } = voice;
   const [typingMode, setTypingMode] = useState(false);
   const [draft, setDraft] = useState('');
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -66,11 +55,14 @@ export function VoiceBar({
   const barMultipliers = [0.55, 0.9, 1.0, 0.85, 0.5];
   const baseEnergy = isSimulating ? 0.55 : isListening ? Math.max(0.22, micLevel) : 0.14;
 
-  const demoMeta = MULTILINGUAL_DEMOS[activeDemoLang];
-  const isRtl = isSimulating && Boolean(demoMeta.rtl);
+  const demoMeta = voice.menu.demos?.find((d) => d.id === voice.activeDemoId);
+  const isRtl = isSimulating && Boolean(demoMeta?.rtl);
 
   return (
-    <div className="mx-auto w-full max-w-[780px] px-4">
+    <div
+      className="mx-auto w-full max-w-[780px] px-4"
+      style={{ '--vb-accent': accent, '--vb-surface': surface } as React.CSSProperties}
+    >
       {voiceError && (
         <div
           role="alert"
@@ -81,8 +73,8 @@ export function VoiceBar({
       )}
       {isSimulating && activeGloss && (
         <div className="mb-2 flex items-center justify-center gap-2 text-xs text-[#f6f0e6]/65">
-          <span className="rounded-full border border-[#e5a438]/35 bg-[#e5a438]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#e5a438]">
-            {demoMeta.flag} {demoMeta.nativeLabel} → English Kiosk
+          <span className="rounded-full border border-[var(--vb-accent)]/35 bg-[var(--vb-accent)]/12 px-2.5 py-0.5 text-[11px] font-medium text-[var(--vb-accent)]">
+            {demoMeta?.flag} {demoMeta?.label} → {voice.menu.restaurant.brand ?? voice.menu.restaurant.name}
           </span>
           <span className="truncate italic text-[#f6f0e6]/55">“{activeGloss}”</span>
         </div>
@@ -90,8 +82,8 @@ export function VoiceBar({
       <div
         className={`relative flex h-[64px] items-center gap-3 rounded-full border px-5 transition-colors duration-200 ${
           active
-            ? 'border-[#f6f0e6]/18 bg-[#1e1a17]/95 shadow-[0_14px_44px_rgba(0,0,0,0.55)]'
-            : 'border-[#f6f0e6]/10 bg-[#1a1614]/88 shadow-[0_10px_32px_rgba(0,0,0,0.4)]'
+            ? 'border-[#f6f0e6]/18 bg-[var(--vb-surface)]/95 shadow-[0_14px_44px_rgba(0,0,0,0.55)]'
+            : 'border-[#f6f0e6]/10 bg-[var(--vb-surface)]/88 shadow-[0_10px_32px_rgba(0,0,0,0.4)]'
         }`}
       >
         {/* Toggle keyboard input mode */}
@@ -102,7 +94,7 @@ export function VoiceBar({
           aria-pressed={typingMode}
           className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
             typingMode
-              ? 'border-[#e5a438]/50 bg-[#e5a438]/15 text-[#e5a438]'
+              ? 'border-[var(--vb-accent)]/50 bg-[var(--vb-accent)]/15 text-[var(--vb-accent)]'
               : 'border-transparent text-[#f6f0e6]/45 hover:bg-white/5 hover:text-[#f6f0e6]/80'
           }`}
         >
@@ -113,7 +105,7 @@ export function VoiceBar({
         {typingMode ? (
           <form onSubmit={handleSubmit} className="flex min-w-0 flex-1 items-center gap-2">
             <label htmlFor="manual-order-input" className="visually-hidden">
-              Type a burger order
+              Type an order
             </label>
             <input
               ref={inputRef}
@@ -121,12 +113,12 @@ export function VoiceBar({
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder='Try: "Classic smash triple with cheddar, no pickles, add bacon"'
+              placeholder={placeholder}
               className="w-full bg-transparent text-[15px] text-[#f6f0e6] placeholder:text-[#f6f0e6]/35 focus:outline-none"
             />
             <button
               type="submit"
-              className="shrink-0 cursor-pointer rounded-full bg-[#e5a438]/20 px-3 py-1 text-xs font-medium text-[#e5a438] transition-colors hover:bg-[#e5a438]/30"
+              className="shrink-0 cursor-pointer rounded-full bg-[var(--vb-accent)]/20 px-3 py-1 text-xs font-medium text-[var(--vb-accent)] transition-colors hover:bg-[var(--vb-accent)]/30"
             >
               Send
             </button>
@@ -143,7 +135,7 @@ export function VoiceBar({
                   {connectionState === 'connecting'
                     ? 'Connecting…'
                     : active
-                      ? 'Listening… speak in English, Italian, Arabic, or Korean'
+                      ? 'Listening… speak in any language'
                       : 'Tap the mic to speak…'}
                 </span>
               ) : (
@@ -172,7 +164,7 @@ export function VoiceBar({
           {isEvaluating && (
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[#e5a438] animate-pulse"
+              className="h-1.5 w-1.5 rounded-full bg-[var(--vb-accent)] animate-pulse"
             />
           )}
           <span>{latencyMs !== null ? `${latencyMs} ms` : '— ms'}</span>
@@ -182,7 +174,7 @@ export function VoiceBar({
         <button
           type="button"
           onClick={onToggleListening}
-          aria-label={isListening ? 'Stop voice ordering' : 'Start Gemini Live voice ordering'}
+          aria-label={isListening ? 'Stop voice ordering' : 'Start voice ordering'}
           aria-pressed={isListening}
           className={`relative flex h-[46px] w-[46px] shrink-0 cursor-pointer items-center justify-center rounded-full transition-all duration-200 ${
             active

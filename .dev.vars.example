@@ -1,0 +1,5 @@
+# Gemini key for voice: transcription and spoken replies. https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+
+# TypeSafe Jev key. Leave blank to match orders with the menu's own words.
+TYPESAFE_API_KEY=

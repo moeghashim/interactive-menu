@@ -1,0 +1,544 @@
+{
+  "theme": "cantina",
+  "restaurant": {
+    "slug": "jevtore-cantina",
+    "name": "Jevtore Cantina",
+    "currency": "USD",
+    "headline": "Jevtore Cantina",
+    "subheadline": "Mexican kitchen",
+    "hint": "Say your party size (“3 adults and 1 kid”), ask about any dish’s ingredients or allergies, or click a dish to inspect it visually."
+  },
+  "sections": [
+    {
+      "id": "appetizers",
+      "name": "Appetizers",
+      "kind": "course"
+    },
+    {
+      "id": "mains",
+      "name": "Mains",
+      "kind": "course"
+    },
+    {
+      "id": "desserts",
+      "name": "Desserts",
+      "kind": "course"
+    }
+  ],
+  "items": [
+    {
+      "id": "guacamole",
+      "section": "appetizers",
+      "name": "Tableside Guacamole",
+      "shortName": "Guacamole",
+      "description": "Hand-mashed Hass avocados with roasted jalapeño & warm corn totopos.",
+      "price": 10.5,
+      "photo": "guacamole.jpg",
+      "aliases": [
+        "guac",
+        "غواكامولي",
+        "جواكامولي"
+      ],
+      "options": {
+        "spice": "mild"
+      },
+      "dietary": [
+        "halal",
+        "kosher",
+        "no_alcohol",
+        "no_pork",
+        "vegan"
+      ],
+      "allergens": [],
+      "ingredients": [
+        "Hass avocados",
+        "Roasted jalapeño",
+        "Fresh lime juice",
+        "White onion",
+        "Roma tomato",
+        "Cilantro",
+        "Sea salt",
+        "100% stone-ground corn tortilla chips"
+      ],
+      "note": "Naturally free of all top allergens, pork, and alcohol.",
+      "calories": 340,
+      "tags": [
+        "Halal",
+        "Kosher",
+        "Vegan",
+        "Gluten-Free",
+        "Dairy-Free",
+        "Nut-Free"
+      ]
+    },
+    {
+      "id": "elote",
+      "section": "appetizers",
+      "name": "Elote Street Corn",
+      "shortName": "Elote",
+      "description": "Fire-charred sweet corn tossed with chipotle crema, cotija & tajín.",
+      "price": 9,
+      "photo": "elote.jpg",
+      "aliases": [
+        "street corn",
+        "corn",
+        "إلوتي",
+        "ذرة"
+      ],
+      "options": {
+        "spice": "medium"
+      },
+      "dietary": [
+        "halal",
+        "kosher",
+        "no_alcohol",
+        "no_pork"
+      ],
+      "allergens": [
+        "dairy",
+        "egg"
+      ],
+      "ingredients": [
+        "Fire-charred sweet corn",
+        "Aged Cotija cheese (milk)",
+        "Chipotle crema (mayonnaise & sour cream)",
+        "Tajín chili-lime seasoning",
+        "Fresh cilantro",
+        "Lime wedge"
+      ],
+      "note": "Contains dairy (Cotija & crema) and egg. No pork, no alcohol.",
+      "calories": 390,
+      "tags": [
+        "Halal",
+        "Kosher",
+        "Vegetarian",
+        "Gluten-Free",
+        "Nut-Free"
+      ]
+    },
+    {
+      "id": "birria_tacos",
+      "section": "mains",
+      "name": "Birria Quesa-Tacos",
+      "shortName": "Birria Tacos",
+      "description": "3 crispy chile-dipped corn tacos with braised beef & pork carnitas, Oaxaca cheese & consommé.",
+      "price": 16.5,
+      "photo": "birria-tacos.jpg",
+      "aliases": [
+        "birria",
+        "tacos",
+        "taco",
+        "بيريا",
+        "تاكوز",
+        "تاكو"
+      ],
+      "options": {
+        "spice": "medium",
+        "doneness": "medium"
+      },
+      "extras": [],
+      "defaultExtras": [
+        "pork"
+      ],
+      "dietary": [
+        "no_alcohol"
+      ],
+      "allergens": [
+        "dairy"
+      ],
+      "ingredients": [
+        "Slow-braised beef chuck & pork carnitas",
+        "Guajillo & ancho chiles",
+        "Melted Oaxaca cheese (milk)",
+        "Nixtamalized corn tortillas",
+        "White onion & cilantro",
+        "Rich birria consommé",
+        "Mexican oregano & bay leaf"
+      ],
+      "note": "Traditional recipe includes pork carnitas and mixes meat with Oaxaca cheese (not Kosher / not Halal unless ordered beef-only).",
+      "calories": 680,
+      "tags": [
+        "Gluten-Free",
+        "Nut-Free"
+      ]
+    },
+    {
+      "id": "mole_poblano",
+      "section": "mains",
+      "name": "Chicken Mole Poblano",
+      "shortName": "Chicken Mole",
+      "description": "Braised halal chicken glazed in rich 24-ingredient Oaxacan chocolate-chile mole.",
+      "price": 19,
+      "photo": "mole-poblano.jpg",
+      "aliases": [
+        "mole",
+        "poblano",
+        "chicken mole",
+        "تشيكن مولي",
+        "مولي"
+      ],
+      "options": {
+        "spice": "medium",
+        "doneness": "medium"
+      },
+      "dietary": [
+        "halal",
+        "kosher",
+        "no_alcohol",
+        "no_pork"
+      ],
+      "allergens": [
+        "nuts",
+        "sesame"
+      ],
+      "ingredients": [
+        "Braised chicken thigh (Halal & Kosher-certified)",
+        "Pasilla, mulato & ancho chiles",
+        "Oaxacan dark chocolate",
+        "Toasted peanuts",
+        "Blanched almonds",
+        "Toasted sesame seeds",
+        "Raisins, plantain & cinnamon",
+        "Cilantro-lime rice & corn tortillas"
+      ],
+      "note": "Warning: Mole sauce contains toasted peanuts, almonds & sesame seeds. No pork, no dairy, no alcohol.",
+      "calories": 740,
+      "tags": [
+        "Halal",
+        "Kosher",
+        "Gluten-Free",
+        "Dairy-Free"
+      ]
+    },
+    {
+      "id": "churros",
+      "section": "desserts",
+      "name": "Churros con Cajeta",
+      "shortName": "Churros",
+      "description": "Crisp cinnamon-sugar pastry sticks with warm goat-milk cajeta caramel.",
+      "price": 8.5,
+      "photo": "churros.jpg",
+      "aliases": [
+        "churro",
+        "cajeta",
+        "تشوروز"
+      ],
+      "options": {
+        "spice": "mild"
+      },
+      "dietary": [
+        "halal",
+        "kosher",
+        "no_alcohol",
+        "no_pork"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "egg"
+      ],
+      "ingredients": [
+        "Wheat flour choux pastry",
+        "Eggs & unsalted butter",
+        "Cinnamon & raw cane sugar",
+        "Warm cajeta (caramelized goat milk)",
+        "Dark Mexican chocolate dip"
+      ],
+      "note": "Contains wheat gluten, dairy, and egg. Alcohol-free and nut-free.",
+      "calories": 460,
+      "tags": [
+        "Halal",
+        "Kosher",
+        "Vegetarian",
+        "Nut-Free"
+      ]
+    },
+    {
+      "id": "tres_leches",
+      "section": "desserts",
+      "name": "Rum Tres Leches Cake",
+      "shortName": "Tres Leches",
+      "description": "Sponge cake soaked in three milks & aged dark rum with vanilla bean cream.",
+      "price": 9.5,
+      "photo": "tres-leches.jpg",
+      "aliases": [
+        "tres leches",
+        "cake",
+        "تريس ليتشيز",
+        "كيك"
+      ],
+      "options": {
+        "spice": "mild"
+      },
+      "dietary": [
+        "kosher",
+        "no_pork"
+      ],
+      "allergens": [
+        "gluten",
+        "dairy",
+        "egg"
+      ],
+      "ingredients": [
+        "Wheat flour sponge cake",
+        "Whole eggs",
+        "Evaporated & condensed milk",
+        "Heavy whipping cream",
+        "Aged Mexican dark rum (alcohol)",
+        "Madagascar vanilla bean & strawberries"
+      ],
+      "note": "Contains alcohol (aged dark rum soak), dairy, wheat gluten, and egg. Not Halal.",
+      "calories": 510,
+      "tags": [
+        "Kosher",
+        "Vegetarian",
+        "Nut-Free"
+      ]
+    }
+  ],
+  "optionGroups": [
+    {
+      "id": "spice",
+      "label": "Spice",
+      "choices": [
+        {
+          "id": "mild",
+          "label": "Mild",
+          "aliases": [
+            "not spicy"
+          ]
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "aliases": [
+            "medium spice"
+          ]
+        },
+        {
+          "id": "spicy",
+          "label": "Spicy",
+          "aliases": [
+            "hot",
+            "حار"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doneness",
+      "label": "Doneness",
+      "choices": [
+        {
+          "id": "medium_rare",
+          "label": "Med-Rare",
+          "aliases": [
+            "medium rare",
+            "medium-rare"
+          ]
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "aliases": [
+            "medium cooked"
+          ]
+        },
+        {
+          "id": "well_done",
+          "label": "Well Done",
+          "aliases": [
+            "well done",
+            "well-done"
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "pork",
+      "label": "Pork carnitas",
+      "aliases": [
+        "pork"
+      ]
+    }
+  ],
+  "dietaryRules": [
+    {
+      "id": "halal",
+      "label": "Halal",
+      "aliases": [
+        "حلال"
+      ]
+    },
+    {
+      "id": "kosher",
+      "label": "Kosher",
+      "aliases": [
+        "keep kosher",
+        "كوشير"
+      ]
+    },
+    {
+      "id": "no_alcohol",
+      "label": "No Alcohol",
+      "aliases": [
+        "without alcohol",
+        "don't drink alcohol",
+        "alcohol-free",
+        "بدون كحول",
+        "كحول"
+      ]
+    },
+    {
+      "id": "no_pork",
+      "label": "No Pork",
+      "aliases": [
+        "without pork",
+        "doesn't eat pork",
+        "does not eat pork",
+        "don't eat pork",
+        "بدون خنزير",
+        "خنزير"
+      ]
+    },
+    {
+      "id": "vegan",
+      "label": "Vegan",
+      "aliases": [
+        "نباتي"
+      ]
+    }
+  ],
+  "allergens": [
+    {
+      "id": "nuts",
+      "label": "Nuts / Peanuts",
+      "aliases": [
+        "nuts",
+        "nut",
+        "peanuts",
+        "peanut",
+        "مكسرات",
+        "فول سوداني"
+      ]
+    },
+    {
+      "id": "dairy",
+      "label": "Dairy",
+      "aliases": [
+        "lactose",
+        "ألبان"
+      ]
+    },
+    {
+      "id": "gluten",
+      "label": "Gluten (Wheat)",
+      "aliases": [
+        "gluten",
+        "wheat",
+        "جلوتين",
+        "قمح"
+      ]
+    },
+    {
+      "id": "egg",
+      "label": "Egg",
+      "aliases": [
+        "eggs",
+        "بيض"
+      ]
+    },
+    {
+      "id": "sesame",
+      "label": "Sesame",
+      "aliases": [
+        "سمسم"
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "en-US",
+      "label": "Family Table",
+      "flag": "🇺🇸",
+      "lang": "en-US",
+      "guestVoice": "Puck",
+      "guestStyle": "Speak naturally like a friendly parent ordering for a group of three adults and one kid at a Mexican restaurant",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "We're three adults and one kid, and one adult doesn't eat pork.",
+          "gloss": "Sets up Table: Adult 1 (No Pork), Adult 2, Adult 3, Kid 1"
+        },
+        {
+          "speaker": "guest",
+          "text": "Let's get Guacamole and Elote to share for the table.",
+          "gloss": "Assigns Guacamole & Elote → Shared Table"
+        },
+        {
+          "speaker": "guest",
+          "text": "For the kid, mild Churros. And for the adult who does not eat pork, Chicken Mole well done and spicy.",
+          "gloss": "Assigns Mild Churros → Kid 1 · Spicy Well-Done Mole → Adult 1 (No Pork)"
+        },
+        {
+          "speaker": "guest",
+          "text": "For the other two adults, Birria Tacos with pork, medium. That's all, I'm done!",
+          "gloss": "Assigns Birria Tacos → Adult 2 & Adult 3 → Table Receipt Confirmed"
+        }
+      ]
+    },
+    {
+      "id": "es-MX",
+      "label": "Kosher Demo",
+      "flag": "✡️",
+      "lang": "es-MX",
+      "guestVoice": "Aoede",
+      "guestStyle": "Speak clearly and warmly like a diner checking kosher options and ordering at a Mexican restaurant",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "I keep kosher—please remove anything that is not kosher.",
+          "gloss": "Activates Kosher filter → Removes Birria (Pork + Meat/Dairy)"
+        },
+        {
+          "speaker": "guest",
+          "text": "What are the ingredients in the Elote Street Corn?",
+          "gloss": "Inspecting Elote → Shows Cotija cheese, crema, Gluten-Free & Kosher"
+        },
+        {
+          "speaker": "guest",
+          "text": "Great! Add Guacamole, Elote, and Chicken Mole medium rare and mild. I am done!",
+          "gloss": "Adds Guacamole, Elote & Medium-Rare Mild Mole → Order Confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ar-SA",
+      "label": "Saudi",
+      "flag": "🇸🇦",
+      "lang": "ar-SA",
+      "rtl": true,
+      "guestVoice": "Orus",
+      "guestStyle": "Speak naturally in Saudi Arabic like a customer asking for halal and no alcohol at a Mexican restaurant",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "أنا آكل حلال وبدون كحول، شيل أي شي فيه خنزير أو كحول.",
+          "gloss": "I eat Halal and no alcohol, remove anything with pork or alcohol."
+        },
+        {
+          "speaker": "guest",
+          "text": "وش مكونات تشيكن مولي؟ هل فيه مكسرات؟",
+          "gloss": "What are the ingredients in Chicken Mole? Does it have nuts?"
+        },
+        {
+          "speaker": "guest",
+          "text": "أبي غواكامولي وإلوتي وتشوروز. خلاص!",
+          "gloss": "I want Guacamole, Elote, and Churros. I'm done!"
+        }
+      ]
+    }
+  ]
+}

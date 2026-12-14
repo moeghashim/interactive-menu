@@ -1,29 +1,39 @@
-# Jevtore — Real-Time Voice Ordering Kiosk Suite
+# Angkor menu generator
 
-Three interactive voice-ordering kiosk demos built with **React 19**, **Vite 6**, **Tailwind CSS v4**, **`@typesafe-ai/sdk` (Jev System One)**, **`@ui-sdk/react`**, and **Google Gemini Live API + Native TTS**.
+Angkor turns one menu file into a voice menu site for a restaurant or café and publishes it on Cloudflare Pages. Guests browse, ask about dishes, and build an order by voice, typing, or tapping. When they finish, the site shows the order for the server. Nothing confirms or charges the order.
 
-## Demos Included
+## Demo menus
 
-| Route | Kiosk | Highlights |
+| Menu | Theme | Highlights |
 | --- | --- | --- |
-| `/` | **Jevtore Burgers** | Multilingual voice ordering (6 accents/languages), live burger photo swaps, quantity merging, sides/drinks, and interactive Customer Raves spotlight |
-| `/cafe` | **Jevtore Café** | Hot & cold drinks (Matcha, Karak Tea, Iced Tea, Latte, Cortado), two-way Buyer ↔ Barista voice dialogue, and `"I'm done"` → Tip prompt (`0/10/15/20%`) checkout |
-| `/mexican` | **Jevtore Cantina** | Visual Ingredient & Allergy Spotlight (voice `Yes / No`), Halal / Kosher / No Alcohol / Vegan / Allergen filtering, and multi-guest table ordering |
+| `menus/jevtore-burgers` | `burgers` | Six sample orders in different languages, burger photos that follow toppings, and customer reviews |
+| `menus/jevtore-cafe` | `cafe` | Hot and iced drinks with milk, sugar, and caffeine choices, plus a spoken barista dialogue |
+| `menus/jevtore-cantina` | `cantina` | Ingredient and allergy spotlight, halal, kosher, and allergen filters, and orders for each guest at a table |
 
-## Quick Start
+## Commands
 
 ```bash
 pnpm install
-cp .env.example .env
-pnpm run dev
+pnpm dev menus/jevtore-cafe           # run one menu locally with voice
+pnpm generate menus/jevtore-cafe      # build it into dist/jevtore-cafe
+pnpm deploy-menu menus/jevtore-cafe   # publish it at https://jevtore-cafe.pages.dev
+pnpm check                            # type-check
+pnpm test                             # replay every sample order
 ```
 
-Open `http://localhost:5173/` and enter your optional `TYPESAFE_API_KEY` and `GEMINI_API_KEY` in the **Settings** modal (or in `.env`). Without a TypeSafe key, all three kiosks run in calibrated Local Demo mode.
+Voice needs `GEMINI_API_KEY`, in `.dev.vars` for `pnpm dev` and in the environment for `pnpm deploy-menu`, which stores it as a Pages secret. `TYPESAFE_API_KEY` turns on TypeSafe Jev for understanding orders. Without it, the site matches orders against the words in the menu file and shows "Local Demo". Deploying also needs Wrangler signed in to Cloudflare, or `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-## Scripts
+## Making a menu
 
-- `pnpm run dev` — Run backend (`:3001`) + Vite dev server (`:5173`) concurrently
-- `pnpm run build` — Type-check (`tsc -b`) and build production bundle to `dist/`
-- `pnpm run preview` — Preview the production build
+Create `menus/<slug>/menu.json` and put the photos in `menus/<slug>/photos`. The format is the `MenuFile` type in [shared/menuFile.ts](./shared/menuFile.ts):
 
-For AI agent handoff instructions, architecture details, and constraints, see [AGENTS.md](./AGENTS.md).
+- `theme`: `burgers`, `cafe`, or `cantina`.
+- `restaurant`: slug (also the Pages project name), name, currency, headline, and optional staff label, greeting, and hint.
+- `sections`: each with a kind. `featured` items get large cards in the burgers theme, `side` and `drink` items get strips, and `course` sections list dishes in the cantina theme.
+- `items`: name, price, photo, and description, plus optional option groups with their default choice, extras, photo variants, dietary rules, allergens, ingredients, and reviews.
+- `optionGroups`, `extras`, `dietaryRules`, `allergens`: shared lists that items refer to by id. `aliases` lists other words guests use for a choice, in any language.
+- `demos`: sample conversations the header plays back.
+
+`pnpm generate` checks that every reference in the file points at something that exists.
+
+See [AGENTS.md](./AGENTS.md) for how the code fits together.

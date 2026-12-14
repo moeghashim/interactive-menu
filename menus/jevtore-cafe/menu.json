@@ -1,0 +1,408 @@
+{
+  "theme": "cafe",
+  "restaurant": {
+    "slug": "jevtore-cafe",
+    "name": "Jevtore Café",
+    "currency": "USD",
+    "headline": "Crafted hot or iced, at the speed of voice.",
+    "subheadline": "Customize milk, sugar, caffeine, and hot/iced mid-sentence. Say “I'm done” when you're finished and the barista will get your order ready.",
+    "staffLabel": "Barista",
+    "greeting": "Welcome to Jevtore Café! What can I make for you today?"
+  },
+  "sections": [
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "kind": "featured"
+    }
+  ],
+  "items": [
+    {
+      "id": "matcha",
+      "section": "drinks",
+      "name": "Matcha",
+      "shortName": "Matcha",
+      "description": "Ceremonial grade matcha whisked silky smooth",
+      "price": 5.5,
+      "photo": "matcha.jpg",
+      "aliases": [
+        "ماتشا"
+      ],
+      "options": {
+        "temp": "iced",
+        "milk": "oat",
+        "sugar": "regular",
+        "caffeine": "regular"
+      }
+    },
+    {
+      "id": "karak_tea",
+      "section": "drinks",
+      "name": "Karak Tea",
+      "shortName": "Karak",
+      "description": "Slow-simmered cardamom & saffron spiced milk tea",
+      "price": 4.5,
+      "photo": "karak-tea.jpg",
+      "aliases": [
+        "karak",
+        "كرك",
+        "شاهي كرك"
+      ],
+      "options": {
+        "temp": "hot",
+        "milk": "whole",
+        "sugar": "regular",
+        "caffeine": "regular"
+      }
+    },
+    {
+      "id": "iced_tea",
+      "section": "drinks",
+      "name": "Iced Tea",
+      "shortName": "Iced Tea",
+      "description": "Crisp brewed amber tea with fresh lemon & mint",
+      "price": 4,
+      "photo": "iced-tea.jpg",
+      "aliases": [
+        "ice tea",
+        "آيس تي",
+        "شاي مثلج"
+      ],
+      "options": {
+        "temp": "iced",
+        "milk": "none",
+        "sugar": "less",
+        "caffeine": "regular"
+      }
+    },
+    {
+      "id": "latte",
+      "section": "drinks",
+      "name": "Latte",
+      "shortName": "Latte",
+      "description": "Double-shot espresso with velvety microfoam",
+      "price": 5,
+      "photo": "latte.jpg",
+      "aliases": [
+        "لاتيه"
+      ],
+      "options": {
+        "temp": "hot",
+        "milk": "whole",
+        "sugar": "none",
+        "caffeine": "regular"
+      }
+    },
+    {
+      "id": "cortado",
+      "section": "drinks",
+      "name": "Cortado",
+      "shortName": "Cortado",
+      "description": "Equal parts rich espresso & warm steamed milk",
+      "price": 4.5,
+      "photo": "cortado.jpg",
+      "aliases": [
+        "كورتادو"
+      ],
+      "options": {
+        "temp": "hot",
+        "milk": "whole",
+        "sugar": "none",
+        "caffeine": "regular"
+      }
+    }
+  ],
+  "optionGroups": [
+    {
+      "id": "temp",
+      "label": "Temp",
+      "choices": [
+        {
+          "id": "hot",
+          "label": "Hot",
+          "aliases": [
+            "warm",
+            "حار",
+            "ساخن"
+          ]
+        },
+        {
+          "id": "iced",
+          "label": "Iced",
+          "aliases": [
+            "cold",
+            "on ice",
+            "بارد",
+            "مثلج"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "milk",
+      "label": "Milk",
+      "choices": [
+        {
+          "id": "whole",
+          "label": "Whole milk",
+          "aliases": [
+            "whole milk",
+            "regular milk",
+            "حليب كامل"
+          ],
+          "short": "Whole"
+        },
+        {
+          "id": "oat",
+          "label": "Oat milk",
+          "aliases": [
+            "oat",
+            "oat milk",
+            "شوفان",
+            "بحليب شوفان"
+          ],
+          "price": 0.75,
+          "short": "Oat"
+        },
+        {
+          "id": "almond",
+          "label": "Almond milk",
+          "aliases": [
+            "almond",
+            "almond milk",
+            "لوز"
+          ],
+          "price": 0.75,
+          "short": "Almond"
+        },
+        {
+          "id": "none",
+          "label": "No milk",
+          "aliases": [
+            "no milk",
+            "without milk",
+            "black",
+            "بدون حليب"
+          ],
+          "short": "None"
+        }
+      ]
+    },
+    {
+      "id": "sugar",
+      "label": "Sugar",
+      "choices": [
+        {
+          "id": "none",
+          "label": "No sugar",
+          "aliases": [
+            "no sugar",
+            "zero sugar",
+            "unsweetened",
+            "بدون سكر"
+          ],
+          "short": "0%"
+        },
+        {
+          "id": "less",
+          "label": "Less sugar",
+          "aliases": [
+            "less sugar",
+            "half sweet",
+            "light sugar",
+            "سكر خفيف",
+            "سكر قليل"
+          ],
+          "short": "50%"
+        },
+        {
+          "id": "regular",
+          "label": "Regular",
+          "aliases": [
+            "regular sugar",
+            "normal sugar",
+            "سكر عادي"
+          ],
+          "short": "100%"
+        },
+        {
+          "id": "extra",
+          "label": "Extra sweet",
+          "aliases": [
+            "extra sugar",
+            "extra sweet",
+            "very sweet",
+            "سكر زيادة"
+          ],
+          "short": "125%"
+        }
+      ]
+    },
+    {
+      "id": "caffeine",
+      "label": "Caffeine",
+      "choices": [
+        {
+          "id": "regular",
+          "label": "Regular",
+          "aliases": [
+            "regular caffeine"
+          ],
+          "short": "Reg"
+        },
+        {
+          "id": "decaf",
+          "label": "Decaf",
+          "aliases": [
+            "no caffeine",
+            "ديكاف",
+            "بدون كافيين"
+          ],
+          "short": "Decaf"
+        },
+        {
+          "id": "extra_shot",
+          "label": "Extra shot",
+          "aliases": [
+            "extra shot",
+            "double shot",
+            "strong",
+            "إكسترا شوت",
+            "دبل شوت"
+          ],
+          "price": 1.25,
+          "short": "+Shot"
+        }
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "en-US",
+      "label": "English",
+      "flag": "🇺🇸",
+      "lang": "en-US",
+      "guestVoice": "Puck",
+      "staffVoice": "Aoede",
+      "guestStyle": "Speak casually like a customer ordering coffee at a cafe counter",
+      "staffStyle": "Speak warmly like a friendly specialty coffee shop barista",
+      "lines": [
+        {
+          "speaker": "staff",
+          "text": "Welcome to Jevtore Café! What can I get started for you today?"
+        },
+        {
+          "speaker": "guest",
+          "text": "Hi! Can I get an iced Matcha with oat milk and less sugar?"
+        },
+        {
+          "speaker": "staff",
+          "text": "You got it—iced Matcha with oat milk and less sugar. Anything else?"
+        },
+        {
+          "speaker": "guest",
+          "text": "Yes, add a hot Karak Tea with extra sugar and a decaf Cortado."
+        },
+        {
+          "speaker": "staff",
+          "text": "Hot Karak Tea, extra sweet, and a decaf Cortado. Anything else?"
+        },
+        {
+          "speaker": "guest",
+          "text": "That's all, I'm done!"
+        },
+        {
+          "speaker": "staff",
+          "text": "Perfect! Your order is ready. Show it to your server and they will take it from here."
+        }
+      ]
+    },
+    {
+      "id": "en-EG",
+      "label": "Egyptian EN",
+      "flag": "🇪🇬",
+      "lang": "en-EG",
+      "guestVoice": "Fenrir",
+      "staffVoice": "Aoede",
+      "guestStyle": "Speak in English with a warm, authentic Egyptian Cairo accent, casual and friendly like an Egyptian customer ordering at a cafe",
+      "staffStyle": "Speak warmly like a friendly specialty coffee shop barista",
+      "lines": [
+        {
+          "speaker": "staff",
+          "text": "Welcome to Jevtore Café! What can I make for you today?"
+        },
+        {
+          "speaker": "guest",
+          "text": "Hello my friend, give me one hot Karak Tea with extra sugar please.",
+          "gloss": "Egyptian-accented English → Hot Karak Tea, Extra sweet"
+        },
+        {
+          "speaker": "staff",
+          "text": "One hot Karak Tea, extra sweet! Would you like anything else?"
+        },
+        {
+          "speaker": "guest",
+          "text": "Yes, give me also one iced Latte with almond milk and extra shot.",
+          "gloss": "Adding Iced Latte, Almond milk, Extra shot"
+        },
+        {
+          "speaker": "staff",
+          "text": "Iced Latte with almond milk and an extra shot! Anything else for you?"
+        },
+        {
+          "speaker": "guest",
+          "text": "Okay habibi, that's it, I finish!",
+          "gloss": "Customer finished → order goes to the barista"
+        },
+        {
+          "speaker": "staff",
+          "text": "Perfect! Your order is ready. Show it to your server and they will take it from here."
+        }
+      ]
+    },
+    {
+      "id": "ar-SA",
+      "label": "Saudi",
+      "flag": "🇸🇦",
+      "lang": "ar-SA",
+      "rtl": true,
+      "guestVoice": "Orus",
+      "staffVoice": "Aoede",
+      "guestStyle": "Speak naturally in Saudi Arabic like a customer ordering at a specialty cafe",
+      "staffStyle": "Speak warmly in English like a friendly specialty coffee shop barista",
+      "lines": [
+        {
+          "speaker": "staff",
+          "text": "Welcome to Jevtore Café! What can I make for you?"
+        },
+        {
+          "speaker": "guest",
+          "text": "أبي شاهي كرك حار سكر زيادة لو سمحت",
+          "gloss": "I want a hot Karak Tea with extra sugar please"
+        },
+        {
+          "speaker": "staff",
+          "text": "Hot Karak Tea, extra sweet! Anything else I can get you?"
+        },
+        {
+          "speaker": "guest",
+          "text": "وأبي ماتشا بارد بحليب شوفان وسكر خفيف",
+          "gloss": "And an iced Matcha with oat milk and less sugar"
+        },
+        {
+          "speaker": "staff",
+          "text": "Iced Matcha with oat milk and less sugar! Anything else?"
+        },
+        {
+          "speaker": "guest",
+          "text": "خلاص، هذا كل شي!",
+          "gloss": "I'm done, that's everything!"
+        },
+        {
+          "speaker": "staff",
+          "text": "Perfect! Your order is ready. Show it to your server and they will take it from here."
+        }
+      ]
+    }
+  ]
+}

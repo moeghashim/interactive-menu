@@ -1,4 +1,35 @@
-import type { BunStyle, CheeseOption, HeatLevel, PattyCount } from '../../shared/menu';
+import type { ReactNode } from 'react';
+
+type PattyCount = 'single' | 'double' | 'triple';
+type CheeseOption = 'american' | 'swiss' | 'cheddar' | 'none';
+type HeatLevel = 'mild' | 'medium' | 'spicy';
+type BunStyle = 'brioche' | 'lettuce_wrap' | 'gluten_free';
+
+const iconChoices: Record<string, string[]> = {
+  patties: ['single', 'double', 'triple'],
+  cheese: ['american', 'swiss', 'cheddar', 'none'],
+  heat: ['mild', 'medium', 'spicy'],
+  bun: ['brioche', 'lettuce_wrap', 'gluten_free'],
+};
+
+/** Whether every choice in this option group has a drawn icon */
+export function hasOptionIcons(groupId: string, choiceIds: string[]): boolean {
+  const known = iconChoices[groupId];
+  return Boolean(known) && choiceIds.every((id) => known.includes(id));
+}
+
+export function OptionIcon({
+  groupId,
+  choiceId,
+  active,
+  highlighted,
+}: { groupId: string; choiceId: string; active: boolean; highlighted?: boolean }): ReactNode {
+  if (groupId === 'patties') return <PattyIcon count={choiceId as PattyCount} active={active} highlighted={highlighted} />;
+  if (groupId === 'cheese') return <CheeseIcon option={choiceId as CheeseOption} active={active} highlighted={highlighted} />;
+  if (groupId === 'heat') return <HeatIcon level={choiceId as HeatLevel} active={active} highlighted={highlighted} />;
+  if (groupId === 'bun') return <BunIcon style={choiceId as BunStyle} active={active} highlighted={highlighted} />;
+  return null;
+}
 
 interface IconProps {
   active: boolean;

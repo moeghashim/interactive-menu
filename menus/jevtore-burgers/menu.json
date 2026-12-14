@@ -1,0 +1,970 @@
+{
+  "theme": "burgers",
+  "restaurant": {
+    "slug": "jevtore-burgers",
+    "name": "Jevtore Burgers",
+    "brand": "Jevtore",
+    "currency": "USD",
+    "headline": "What can I get started for you?",
+    "subheadline": "Order burgers, sides & drinks in English, Italian, Saudi Arabic, or Korean—say “I'm done” whenever you're ready to place your order."
+  },
+  "sections": [
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "kind": "featured"
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "kind": "side"
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "kind": "drink"
+    }
+  ],
+  "items": [
+    {
+      "id": "classic_smash",
+      "section": "burgers",
+      "name": "Classic Smash",
+      "shortName": "Smash",
+      "description": "Lacy seared beef, American cheese, pickles, lettuce & house sauce",
+      "price": 11.5,
+      "photo": "classic-smash.jpg",
+      "aliases": [
+        "classic",
+        "smash",
+        "smash burger",
+        "كلاسيك سماش",
+        "كلاسيك",
+        "سماش",
+        "클래식 스매시",
+        "클래식",
+        "스매시"
+      ],
+      "options": {
+        "patties": "double",
+        "cheese": "american",
+        "heat": "mild",
+        "bun": "brioche"
+      },
+      "extras": [
+        "pickles",
+        "lettuce",
+        "tomato",
+        "onions",
+        "bacon",
+        "mushrooms",
+        "jalapenos",
+        "sauce"
+      ],
+      "defaultExtras": [
+        "pickles",
+        "lettuce",
+        "tomato",
+        "onions",
+        "sauce"
+      ],
+      "photoVariants": [
+        {
+          "options": {
+            "cheese": "none"
+          },
+          "photo": "classic-smash-no-cheese.jpg"
+        },
+        {
+          "options": {
+            "patties": "triple"
+          },
+          "photo": "classic-smash-triple-bacon.jpg"
+        },
+        {
+          "options": {
+            "cheese": "cheddar"
+          },
+          "photo": "classic-smash-triple-bacon.jpg"
+        },
+        {
+          "with": [
+            "bacon"
+          ],
+          "without": [
+            "pickles"
+          ],
+          "photo": "classic-smash-triple-bacon.jpg"
+        }
+      ],
+      "buzz": {
+        "rating": 4.9,
+        "reviewCount": 1428,
+        "wouldOrderAgainPct": 98,
+        "orderedToday": 94,
+        "badge": "#1 Fan Favorite",
+        "flavorTags": [
+          "Lacy Crispy Edges",
+          "Melted Cheese Pull",
+          "House Sauce"
+        ],
+        "quote": "Those lacy crispy edges ruined every other burger for me.",
+        "quoteAuthor": "Maya K.",
+        "reviews": [
+          {
+            "author": "Maya K.",
+            "rating": 5,
+            "timeAgo": "14m ago",
+            "detail": "Double · American · Extra Pickles",
+            "quote": "Those lacy crispy edges ruined every other burger for me. Juicy inside, crunch on every bite!"
+          },
+          {
+            "author": "Devon R.",
+            "rating": 5,
+            "timeAgo": "1h ago",
+            "detail": "Triple · Cheddar · + Bacon",
+            "quote": "Went triple with bacon and my jaw hit the floor. Zero dryness, pure seared beef heaven."
+          },
+          {
+            "author": "Layla S.",
+            "rating": 5,
+            "timeAgo": "3h ago",
+            "detail": "Double · Brioche · House Sauce",
+            "quote": "The toasted brioche + house sauce combo is dangerously addictive. Already planning my next visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "truffle_swiss",
+      "section": "burgers",
+      "name": "Truffle Swiss",
+      "shortName": "Truffle",
+      "description": "Seared beef, melted Swiss, cremini mushrooms, onions & truffle aioli",
+      "price": 13.5,
+      "photo": "truffle-swiss.jpg",
+      "aliases": [
+        "truffle",
+        "tartufo",
+        "ترافل سويس",
+        "ترافل",
+        "트러플 스위스",
+        "트러플"
+      ],
+      "options": {
+        "patties": "single",
+        "cheese": "swiss",
+        "heat": "mild",
+        "bun": "brioche"
+      },
+      "extras": [
+        "pickles",
+        "lettuce",
+        "tomato",
+        "onions",
+        "bacon",
+        "mushrooms",
+        "jalapenos",
+        "sauce"
+      ],
+      "defaultExtras": [
+        "mushrooms",
+        "onions",
+        "sauce"
+      ],
+      "photoVariants": [
+        {
+          "options": {
+            "cheese": "none"
+          },
+          "photo": "truffle-swiss-no-cheese.jpg"
+        }
+      ],
+      "buzz": {
+        "rating": 4.9,
+        "reviewCount": 892,
+        "wouldOrderAgainPct": 97,
+        "orderedToday": 61,
+        "badge": "Chef's Obsession",
+        "flavorTags": [
+          "Black Truffle Aioli",
+          "Seared Mushrooms",
+          "Velvety Swiss"
+        ],
+        "quote": "Tastes like a $32 steakhouse burger in a toasted brioche.",
+        "quoteAuthor": "Marco B.",
+        "reviews": [
+          {
+            "author": "Marco B.",
+            "rating": 5,
+            "timeAgo": "22m ago",
+            "detail": "Double · Swiss · Roasted Mushrooms",
+            "quote": "Tastes like a $32 steakhouse burger in a toasted brioche. That black truffle aioli is liquid gold."
+          },
+          {
+            "author": "Priya N.",
+            "rating": 5,
+            "timeAgo": "2h ago",
+            "detail": "Single · Swiss · Extra Mushrooms",
+            "quote": "Earthy, rich, and not overpowering—the caramelized onions + Swiss melt together like a dream."
+          },
+          {
+            "author": "Omar H.",
+            "rating": 5,
+            "timeAgo": "4h ago",
+            "detail": "Double · Medium Heat · Truffle",
+            "quote": "Ordered this on a whim and now I can’t order anything else. Smells incredible the second it lands."
+          }
+        ]
+      }
+    },
+    {
+      "id": "nashville_chicken",
+      "section": "burgers",
+      "name": "Nashville Crispy",
+      "shortName": "Nashville",
+      "description": "Spiced buttermilk chicken, pickles, crisp lettuce & comeback sauce",
+      "price": 12.5,
+      "photo": "nashville-chicken.jpg",
+      "aliases": [
+        "nashville",
+        "nashville crispy",
+        "crispy chicken",
+        "pollo croccante",
+        "ناشفيل كريسبي",
+        "ناشفيل",
+        "دجاج كريسبي",
+        "내쉬빌 크리스피",
+        "내쉬빌",
+        "치킨"
+      ],
+      "options": {
+        "patties": "single",
+        "cheese": "none",
+        "heat": "spicy",
+        "bun": "brioche"
+      },
+      "extras": [
+        "pickles",
+        "lettuce",
+        "tomato",
+        "onions",
+        "bacon",
+        "mushrooms",
+        "jalapenos",
+        "sauce"
+      ],
+      "defaultExtras": [
+        "pickles",
+        "lettuce",
+        "sauce"
+      ],
+      "photoVariants": [
+        {
+          "options": {
+            "bun": "lettuce_wrap"
+          },
+          "photo": "nashville-lettuce-wrap.jpg"
+        }
+      ],
+      "buzz": {
+        "rating": 4.8,
+        "reviewCount": 1164,
+        "wouldOrderAgainPct": 96,
+        "orderedToday": 78,
+        "badge": "Viral Crunch",
+        "flavorTags": [
+          "Shatteringly Crispy",
+          "Nashville Heat",
+          "Comeback Sauce"
+        ],
+        "quote": "You can literally hear the crunch across the table!",
+        "quoteAuthor": "Tariq A.",
+        "reviews": [
+          {
+            "author": "Tariq A.",
+            "rating": 5,
+            "timeAgo": "9m ago",
+            "detail": "Spicy · Brioche · Pickles",
+            "quote": "You can literally hear the crunch across the table! Spicy kick + cool comeback sauce = perfection."
+          },
+          {
+            "author": "Chloe W.",
+            "rating": 5,
+            "timeAgo": "50m ago",
+            "detail": "Medium · Lettuce Wrap",
+            "quote": "Even in a lettuce wrap the chicken stays insanely crispy from first bite to last."
+          },
+          {
+            "author": "Min-Jun P.",
+            "rating": 5,
+            "timeAgo": "2h ago",
+            "detail": "Spicy · + Jalapeños · + Cheese",
+            "quote": "Bold spice that actually has flavor, not just heat. Pairs unreal with a cold milkshake."
+          }
+        ]
+      }
+    },
+    {
+      "id": "smoky_bbq",
+      "section": "burgers",
+      "name": "Smoky BBQ Bacon",
+      "shortName": "BBQ Bacon",
+      "description": "Chargrilled beef, sharp cheddar, smoked bacon, onions & BBQ glaze",
+      "price": 14,
+      "photo": "smoky-bbq.jpg",
+      "aliases": [
+        "smoky bbq",
+        "bbq bacon",
+        "bbq",
+        "barbecue",
+        "سموكي باربكيو",
+        "باربكيو",
+        "스모키 바비큐",
+        "바비큐"
+      ],
+      "options": {
+        "patties": "single",
+        "cheese": "cheddar",
+        "heat": "medium",
+        "bun": "brioche"
+      },
+      "extras": [
+        "pickles",
+        "lettuce",
+        "tomato",
+        "onions",
+        "bacon",
+        "mushrooms",
+        "jalapenos",
+        "sauce"
+      ],
+      "defaultExtras": [
+        "bacon",
+        "onions",
+        "pickles",
+        "sauce"
+      ],
+      "buzz": {
+        "rating": 4.9,
+        "reviewCount": 745,
+        "wouldOrderAgainPct": 97,
+        "orderedToday": 53,
+        "badge": "Pitmaster Pick",
+        "flavorTags": [
+          "Hickory Glaze",
+          "Thick-Cut Bacon",
+          "Sharp Cheddar"
+        ],
+        "quote": "Smoky, sweet, salty crunch—pure backyard BBQ perfection.",
+        "quoteAuthor": "Samira T.",
+        "reviews": [
+          {
+            "author": "Samira T.",
+            "rating": 5,
+            "timeAgo": "31m ago",
+            "detail": "Double · Sharp Cheddar · Bacon",
+            "quote": "Smoky, sweet, salty crunch—pure backyard BBQ perfection. Thick-cut bacon is caramelized just right."
+          },
+          {
+            "author": "Lucas G.",
+            "rating": 5,
+            "timeAgo": "1h ago",
+            "detail": "Triple · Spicy · + Jalapeños",
+            "quote": "Added jalapeños to cut the smoky BBQ glaze and it turned into a 10/10 flavor bomb."
+          },
+          {
+            "author": "Nadia E.",
+            "rating": 5,
+            "timeAgo": "5h ago",
+            "detail": "Double · Cheddar · Crispy Onions",
+            "quote": "Hearty, bold, and messy in the absolute best way. Worth every single napkin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fries",
+      "section": "sides",
+      "name": "Crispy Fries",
+      "shortName": "Fries",
+      "description": "Still crispy 15 minutes later—sea salt perfection.",
+      "price": 4.5,
+      "photo": "fries.jpg",
+      "aliases": [
+        "fries",
+        "french fries",
+        "patatine",
+        "patatine fritte",
+        "بطاطس مقلية",
+        "بطاطس",
+        "فرايز",
+        "감자튀김"
+      ],
+      "buzz": {
+        "rating": 4.9,
+        "badge": "Double-Fried Crunch",
+        "quote": "Still crispy 15 minutes later—sea salt perfection."
+      }
+    },
+    {
+      "id": "mashed_potato",
+      "section": "sides",
+      "name": "Mashed Potato",
+      "shortName": "Mashed Potato",
+      "description": "Silky roasted-garlic mash that steals the show.",
+      "price": 5,
+      "photo": "mashed-potato.jpg",
+      "aliases": [
+        "mashed potatoes",
+        "mash potato",
+        "purè",
+        "بطاطس مهروسة",
+        "ماش بوتيتو",
+        "매쉬드 포테이토",
+        "으깬 감자"
+      ],
+      "buzz": {
+        "rating": 4.8,
+        "badge": "Velvety & Buttery",
+        "quote": "Silky roasted-garlic mash that steals the show."
+      }
+    },
+    {
+      "id": "apple_pie",
+      "section": "sides",
+      "name": "Apple Pie",
+      "shortName": "Apple Pie",
+      "description": "Flaky cinnamon crust with warm spiced apples inside!",
+      "price": 4.5,
+      "photo": "apple-pie.jpg",
+      "aliases": [
+        "torta di mele",
+        "فطيرة تفاح",
+        "أبل باي",
+        "애플파이",
+        "사과파이"
+      ],
+      "buzz": {
+        "rating": 4.9,
+        "badge": "Served Warm",
+        "quote": "Flaky cinnamon crust with warm spiced apples inside!"
+      }
+    },
+    {
+      "id": "cola",
+      "section": "drinks",
+      "name": "Cola",
+      "shortName": "Cola",
+      "description": "Crisp fountain fizz over pebble ice.",
+      "price": 3,
+      "photo": "cola.jpg",
+      "aliases": [
+        "coke",
+        "coca cola",
+        "كولا",
+        "كوكاكولا",
+        "콜라"
+      ],
+      "buzz": {
+        "rating": 4.8,
+        "badge": "Ice-Cold Fizz",
+        "quote": "Crisp fountain fizz over pebble ice."
+      }
+    },
+    {
+      "id": "sprite",
+      "section": "drinks",
+      "name": "Sprite",
+      "shortName": "Sprite",
+      "description": "Bright lemon-lime cut for rich burgers.",
+      "price": 3,
+      "photo": "sprite.jpg",
+      "aliases": [
+        "سبرايت",
+        "스프라이트",
+        "사이다"
+      ],
+      "buzz": {
+        "rating": 4.7,
+        "badge": "Zesty Refresh",
+        "quote": "Bright lemon-lime cut for rich burgers."
+      }
+    },
+    {
+      "id": "sparkling_water",
+      "section": "drinks",
+      "name": "Sparkling Water",
+      "shortName": "Sparkling",
+      "description": "Chilled mineral sparkle with fresh lime.",
+      "price": 3,
+      "photo": "sparkling-water.jpg",
+      "aliases": [
+        "sparkling",
+        "soda water",
+        "acqua frizzante",
+        "موية فوارة",
+        "مياه غازية",
+        "탄산수"
+      ],
+      "buzz": {
+        "rating": 4.8,
+        "badge": "Ultra-Crisp",
+        "quote": "Chilled mineral sparkle with fresh lime."
+      }
+    },
+    {
+      "id": "milkshake",
+      "section": "drinks",
+      "name": "Milkshake",
+      "shortName": "Milkshake",
+      "description": "Thick, creamy, and mandatory with Crispy Fries!",
+      "price": 6,
+      "photo": "milkshake.jpg",
+      "aliases": [
+        "milk shake",
+        "shake",
+        "frullato",
+        "ميلك شيك",
+        "ميلكشيك",
+        "밀크쉐이크",
+        "쉐이크"
+      ],
+      "buzz": {
+        "rating": 5,
+        "badge": "Hand-Spun Favorite",
+        "quote": "Thick, creamy, and mandatory with Crispy Fries!"
+      }
+    }
+  ],
+  "optionGroups": [
+    {
+      "id": "patties",
+      "label": "Patties",
+      "choices": [
+        {
+          "id": "single",
+          "label": "Single",
+          "aliases": [
+            "one patty",
+            "singolo",
+            "سنقل",
+            "سينجل",
+            "싱글"
+          ]
+        },
+        {
+          "id": "double",
+          "label": "Double",
+          "price": 2.5,
+          "aliases": [
+            "two patties",
+            "doppio",
+            "دبل",
+            "دوبل",
+            "더블"
+          ]
+        },
+        {
+          "id": "triple",
+          "label": "Triple",
+          "price": 5,
+          "aliases": [
+            "three patties",
+            "triplo",
+            "تريبل",
+            "ثلاث",
+            "트리플"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cheese",
+      "label": "Cheese",
+      "choices": [
+        {
+          "id": "american",
+          "label": "American",
+          "aliases": [
+            "امريكي",
+            "أمريكي",
+            "아메리칸"
+          ]
+        },
+        {
+          "id": "swiss",
+          "label": "Swiss",
+          "aliases": [
+            "svizzero",
+            "سويسري",
+            "스위스 치즈"
+          ]
+        },
+        {
+          "id": "cheddar",
+          "label": "Cheddar",
+          "aliases": [
+            "شيدر",
+            "체다"
+          ]
+        },
+        {
+          "id": "none",
+          "label": "No cheese",
+          "aliases": [
+            "no cheese",
+            "without cheese",
+            "hold the cheese",
+            "senza formaggio",
+            "بدون جبن",
+            "بلا جبن",
+            "치즈 빼",
+            "치즈 없이"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "label": "Heat",
+      "choices": [
+        {
+          "id": "mild",
+          "label": "Mild",
+          "aliases": [
+            "not spicy",
+            "non piccante",
+            "안 맵게",
+            "순하게"
+          ]
+        },
+        {
+          "id": "medium",
+          "label": "Medium",
+          "aliases": [
+            "medio",
+            "وسط",
+            "متوسط",
+            "중간 맵기"
+          ]
+        },
+        {
+          "id": "spicy",
+          "label": "Spicy",
+          "aliases": [
+            "extra hot",
+            "piccante",
+            "سبايسي",
+            "حار",
+            "매운",
+            "맵게"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bun",
+      "label": "Bun",
+      "choices": [
+        {
+          "id": "brioche",
+          "label": "Brioche",
+          "aliases": [
+            "regular bun",
+            "بريوش",
+            "브리오슈"
+          ]
+        },
+        {
+          "id": "lettuce_wrap",
+          "label": "Lettuce wrap",
+          "aliases": [
+            "lettuce wrap",
+            "protein style",
+            "no bun",
+            "foglia di lattuga",
+            "بلف خس",
+            "لف خس",
+            "بدون خبز",
+            "양상추 랩",
+            "레터스 랩"
+          ]
+        },
+        {
+          "id": "gluten_free",
+          "label": "Gluten-free",
+          "price": 1.5,
+          "aliases": [
+            "gluten-free",
+            "senza glutine",
+            "خالي من الجلوتين",
+            "글루텐 프리"
+          ]
+        }
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "pickles",
+      "label": "Pickles",
+      "aliases": [
+        "pickle",
+        "cetriolini",
+        "مخلل",
+        "피클"
+      ]
+    },
+    {
+      "id": "lettuce",
+      "label": "Lettuce",
+      "aliases": [
+        "lattuga",
+        "خس",
+        "양상추"
+      ]
+    },
+    {
+      "id": "tomato",
+      "label": "Tomato",
+      "aliases": [
+        "tomatoes",
+        "pomodoro",
+        "طماطم",
+        "토마토"
+      ]
+    },
+    {
+      "id": "onions",
+      "label": "Onions",
+      "aliases": [
+        "onion",
+        "cipolla",
+        "cipolle",
+        "بصل",
+        "양파"
+      ]
+    },
+    {
+      "id": "bacon",
+      "label": "Bacon",
+      "price": 1.75,
+      "aliases": [
+        "pancetta",
+        "بيكون",
+        "베이컨"
+      ]
+    },
+    {
+      "id": "mushrooms",
+      "label": "Mushrooms",
+      "price": 1,
+      "aliases": [
+        "mushroom",
+        "funghi",
+        "مشروم",
+        "فطر",
+        "버섯"
+      ]
+    },
+    {
+      "id": "jalapenos",
+      "label": "Jalapeños",
+      "aliases": [
+        "jalapeños",
+        "jalapeno",
+        "jalapeño",
+        "هالابينو",
+        "هلابينو",
+        "할라피뇨"
+      ]
+    },
+    {
+      "id": "sauce",
+      "label": "Sauce",
+      "aliases": [
+        "salsa",
+        "صوص",
+        "صلصة",
+        "소스"
+      ]
+    }
+  ],
+  "demos": [
+    {
+      "id": "en-US",
+      "label": "English",
+      "flag": "🇺🇸",
+      "lang": "en-US",
+      "guestVoice": "Puck",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "Can I get a Classic Smash"
+        },
+        {
+          "speaker": "guest",
+          "text": "actually make it a triple with cheddar, no pickles, add bacon"
+        },
+        {
+          "speaker": "guest",
+          "text": "and add fries and an apple pie"
+        },
+        {
+          "speaker": "guest",
+          "text": "That's all, I'm done!"
+        }
+      ]
+    },
+    {
+      "id": "en-EG",
+      "label": "Egyptian EN",
+      "flag": "🇪🇬",
+      "lang": "en-EG",
+      "guestVoice": "Fenrir",
+      "guestStyle": "Speak in English with a warm, authentic Egyptian accent (Cairo style), casual and friendly like an Egyptian customer who speaks English as a second language with natural Egyptian cadence and pronunciation",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "Hello my friend, give me one Classic Smash please",
+          "gloss": "Natural Egyptian-accented English · non-fluent phrasing"
+        },
+        {
+          "speaker": "guest",
+          "text": "make it triple, put cheddar, no pickles, and put bacon also",
+          "gloss": "Casual grammar (\"put cheddar… put bacon also\")"
+        },
+        {
+          "speaker": "guest",
+          "text": "and give me fries and one cola",
+          "gloss": "Adding Crispy Fries + Cola"
+        },
+        {
+          "speaker": "guest",
+          "text": "Okay habibi, that's it, I finish!",
+          "gloss": "Non-fluent finish (\"I finish!\") → Order Confirmed"
+        }
+      ]
+    },
+    {
+      "id": "en-IN",
+      "label": "Indian EN",
+      "flag": "🇮🇳",
+      "lang": "en-IN",
+      "guestVoice": "Zephyr",
+      "guestStyle": "Speak in warm, authentic Indian-accented English with natural Indian rhythm, friendly politeness, and expressive intonation like a customer ordering at a burger counter",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "Hello, please give me one Nashville Crispy",
+          "gloss": "Indian-accented English · Nashville Crispy Chicken"
+        },
+        {
+          "speaker": "guest",
+          "text": "make it spicy only, put lettuce wrap, and add jalapeños",
+          "gloss": "Natural Indian English phrasing (\"spicy only, put lettuce wrap\")"
+        },
+        {
+          "speaker": "guest",
+          "text": "also give me one mashed potato and one milkshake",
+          "gloss": "Adding Mashed Potato + Milkshake"
+        },
+        {
+          "speaker": "guest",
+          "text": "Okay, that's all, I am done!",
+          "gloss": "Order Confirmed"
+        }
+      ]
+    },
+    {
+      "id": "it-IT",
+      "label": "Italian EN",
+      "flag": "🇮🇹",
+      "lang": "it-IT",
+      "guestVoice": "Aoede",
+      "guestStyle": "Speak with a warm, expressive Italian accent, naturally mixing English and Italian words (code-switching) like an Italian tourist who knows some English and fills in the rest in Italian",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "Ciao, I want one Classic Smash per favore",
+          "gloss": "Code-switching: Italian + English"
+        },
+        {
+          "speaker": "guest",
+          "text": "make it triplo with cheddar, senza pickles and add pancetta",
+          "gloss": "Mixed Italian/English modifiers (\"triplo… senza pickles… pancetta\")"
+        },
+        {
+          "speaker": "guest",
+          "text": "and also patatine fries and one sparkling water",
+          "gloss": "Adding Crispy Fries + Sparkling Water"
+        },
+        {
+          "speaker": "guest",
+          "text": "Basta così, grazie, I'm done!",
+          "gloss": "Mixed Italian/English finish → Order Confirmed"
+        }
+      ]
+    },
+    {
+      "id": "ar-SA",
+      "label": "Saudi",
+      "flag": "🇸🇦",
+      "lang": "ar-SA",
+      "rtl": true,
+      "guestVoice": "Orus",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "أبي كلاسيك سماش لو سمحت",
+          "gloss": "I want a Classic Smash please"
+        },
+        {
+          "speaker": "guest",
+          "text": "خله تريبل مع جبن شيدر وبدون مخلل وزد بيكون",
+          "gloss": "make it triple with cheddar, no pickles and add bacon"
+        },
+        {
+          "speaker": "guest",
+          "text": "وزد بطاطس مقلية وفطيرة تفاح",
+          "gloss": "and add fries and an apple pie"
+        },
+        {
+          "speaker": "guest",
+          "text": "خلاص، هذا كل شي!",
+          "gloss": "I'm done, that's everything!"
+        }
+      ]
+    },
+    {
+      "id": "ko-KR",
+      "label": "Korean",
+      "flag": "🇰🇷",
+      "lang": "ko-KR",
+      "guestVoice": "Kore",
+      "lines": [
+        {
+          "speaker": "guest",
+          "text": "클래식 스매시 하나 주세요",
+          "gloss": "One Classic Smash please"
+        },
+        {
+          "speaker": "guest",
+          "text": "트리플로 바꾸고 체다 치즈, 피클 빼고 베이컨 추가해 주세요",
+          "gloss": "make it triple with cheddar, no pickles and add bacon"
+        },
+        {
+          "speaker": "guest",
+          "text": "감자튀김이랑 애플파이도 추가해 주세요",
+          "gloss": "please also add fries and an apple pie"
+        },
+        {
+          "speaker": "guest",
+          "text": "다 됐어요, 주문할게요!",
+          "gloss": "I'm done, place the order!"
+        }
+      ]
+    }
+  ]
+}
