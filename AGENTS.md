@@ -26,5 +26,5 @@ Angkor builds a voice menu site from one menu file (`menus/<slug>/menu.json` plu
 - Guests never see API keys or settings. Keys live in Pages secrets.
 - Do not add tips, payment, or order confirmation.
 - Brought-forward modals use `z-40 pb-24` and the voice bar footer stays `sticky bottom-0 z-50`, so voice stays usable over them.
-- Photos are studio-lit on dark backgrounds and blended with `.burger-photo-blend`. Keep photographic assets.
+- Photos are studio-lit on dark backgrounds and blended with `.burger-photo-blend`. Keep photographic assets. `scripts/photos.ts` draws one with Gemini for each item whose `photo` is empty, before every dev run and build.
 - Gemini Live and TTS use the `v1beta` endpoints in `server/speech.ts`; `v1` returns 404 for `BidiGenerateContent`.

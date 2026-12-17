@@ -34,6 +34,8 @@ Create `menus/<slug>/menu.json` and put the photos in `menus/<slug>/photos`. The
 - `optionGroups`, `extras`, `dietaryRules`, `allergens`: shared lists that items refer to by id. `aliases` lists other words guests use for a choice, in any language.
 - `demos`: sample conversations the header plays back.
 
+Leave an item's `photo` empty and `pnpm dev`, `generate`, or `deploy-menu` draws one with Gemini (`gemini-3.1-flash-image`), studio-lit on black, saves it as `photos/<item-id>-generated.jpg`, and writes that name into `menu.json`.
+
 `pnpm generate` checks that every reference in the file points at something that exists.
 
 See [AGENTS.md](./AGENTS.md) for how the code fits together.

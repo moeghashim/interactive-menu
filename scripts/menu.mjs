@@ -10,6 +10,7 @@ const usage = `Builds a restaurant's voice menu from its menu file.
   pnpm deploy-menu <menu-dir>   Build it and publish it on Cloudflare Pages at <slug>.pages.dev
 
 A menu directory holds menu.json and a photos folder, such as menus/jevtore-burgers.
+Each item with no photo gets one drawn with Gemini, saved as photos/<item-id>-generated.jpg.
 Voice needs GEMINI_API_KEY. Jev needs TYPESAFE_API_KEY; without it, orders are matched with the menu's own words.`;
 
 const [command, dir] = process.argv.slice(2);
@@ -19,6 +20,8 @@ if (!command || !dir || !['dev', 'generate', 'deploy-menu'].includes(command)) {
 }
 
 const menuDir = resolve(dir);
+const drawn = spawnSync('pnpm', ['exec', 'tsx', 'scripts/photos.ts', menuDir], { stdio: 'inherit' });
+if (drawn.status !== 0) process.exit(drawn.status ?? 1);
 const menu = JSON.parse(readFileSync(join(menuDir, 'menu.json'), 'utf8'));
 const slug = menu.restaurant.slug;
 const env = { ...process.env, MENU: menuDir };
